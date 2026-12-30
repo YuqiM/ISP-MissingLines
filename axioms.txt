@@ -1,0 +1,7 @@
+'ExampleLab.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.eigenline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.solve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExampleLab.update' depends on axioms: [propext]
+'ExampleLab.gain' depends on axioms: [propext, Classical.choice, Quot.sound]

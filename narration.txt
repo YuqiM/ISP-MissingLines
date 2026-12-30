@@ -1,0 +1,16 @@
+Imagine testing a machine on every possible pair of rational numbers.
+Every nonzero pair passes. Could the machine still have a hidden line?
+Our machine swaps the coordinates, then doubles the second output.
+Feed it one and one. The output points in a different direction.
+Together those arrows span the plane. Their signed area tells us why.
+For inputs one and three halves, that area drops to minus one quarter.
+To make it exactly zero, the slope must square to two.
+No rational slope can do that. A vertical arrow also passes.
+Yet two real slopes work. Each gives a line the machine preserves.
+Watch the rational probes close in. Their arrows become almost parallel.
+Reconstructing a vertical arrow now takes two increasingly large coefficients.
+Testing more directions can hide this cost unless we track the worst case.
+In Hilbert space, we can mix any finite number of iterates.
+If some nonzero start misses a target even after taking limits, its closed span gives a witness.
+The proposed counterexample from Anthropic needs a guarantee covering every nonzero start.
+Try the lab. Can you keep the reconstruction cost bounded near a hidden line?

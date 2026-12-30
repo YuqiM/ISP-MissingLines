@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The lines every rational test misses • Lab</title>
+<style>
+body{background:#faf8f1;color:#102741;font:18px/1.5 system-ui;margin:5vh auto;width:min(92%,960px)}
+h1{font: bold clamp(32px,5vw,51px)/1.1 Georgia;margin:.4em 0}
+small{font:bold 14px system-ui;color:#00716a;letter-spacing:.05em}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:20px;align-items:center}
+canvas{width:100%;height:auto}
+section,figure{border-radius:14px;background:white;margin:0;padding:20px;box-shadow:0 4px 16px #1529440c}
+label,select,input{display:block;margin:10px 0;width:100%;accent-color:#075d91;font:inherit}
+input{margin:10px 0 25px}
+output{overflow-wrap:anywhere;font-weight:bold;display:block;color:#085a92}
+#answer{color:#b34022}
+pre{overflow-x:auto;font:15px/1.4 monospace}
+footer{padding-top:24px;font-size:15px}
+a{color:#075d91}
+@media(max-width:710px){main{grid-template-columns:100%}body{font-size:16px}figure{padding:6px}}
+</style>
+<small>JSP-000024 &nbsp; / &nbsp; INTERACTIVE EXPOSITION</small>
+<h1>The lines every rational test misses</h1>
+<p>Slide towards the missing line. When the arrows look identical, use the exact signed area D. The coefficient B reconstructs the vertical target from x and Tx. The second slider adds a positive vertical error to Tx. How soon does that error change the result by more than one unit?</p>
+<main><section><label id="order" for="n"></label><input id="n" type="range" min="0" max="24" value="3"><label id="power" for="e"></label><input id="e" type="range" min="2" max="12" value="6"><div aria-live="polite"><output id="metrics"></output><output id="answer"></output></div></section>
+<figure><canvas width="1120" height="710" aria-label="Initial and transformed vectors"></canvas></figure></main>
+<pre id="table"></pre>
+<footer><a href="Essay.pdf">Read the derivation</a> · Yuqi Meng project · AI-assisted · v1.0.0</footer>
+<script id="math">
+function probe(n){
+ let p=1n,q=1n;
+ while(n-->0)[p,q]=[p+2n*q,p+q];
+ const defect=2n*q*q-p*p, B=q*q/defect;
+ return {p,q,defect,B};
+}
+</script>
+<script>
+const ctx=document.querySelector('canvas').getContext('2d'),blue='#085a92',red='#b34022',grid='#c6cfd7';
+ctx.scale(2,2);
+const read=id=>document.getElementById(id).value,show=(id,s)=>document.getElementById(id).textContent=s;
+function segment(a,b,col,w=2){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.stroke()}
+function label(x,y,t){ctx.fillStyle='#152944';ctx.font='19px system-ui';ctx.fillText(t,x,y)}
+function render(){
+ctx.clearRect(0,0,560,355);
+const n=+read('n'), e=+read('e'), r=probe(n), slope=Number(r.p)/Number(r.q);
+show('order','Step '+n+' · '+r.p+' / '+r.q);
+show('power','Vertical error in second arrow = 10^−'+e);
+show('metrics','D = '+r.defect+'/'+(r.q*r.q)+'    ·    B = '+r.B);
+show('answer','Output height ≈ '+(1+Number(r.B)*10**(-e)).toPrecision(9));
+const pt=(x,y)=>[145+143*x,280-112*y];
+segment([22,280],[547,280],grid);segment([145,24],[145,301],grid);
+for(const s of [-1,1])segment(pt(0,0),pt(s*1.5,s*1.5*Math.sqrt(2)),grid);
+segment(pt(0,0),pt(slope,2),red,7);segment(pt(0,0),pt(1,slope),blue,4);
+label(23,335,'Input in blue    /    output in orange');
+label(402,80,'T x');label(219,265-slope*112,'x');
+}
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+render();
+</script></html>

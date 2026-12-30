@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz}
+\usepackage[margin=0.98in,top=1in,bottom=1in,headheight=16pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage[colorlinks=true,urlcolor=accent]{hyperref}
+\definecolor{accent}{HTML}{056557}
+\definecolor{ink}{HTML}{152944}
+\definecolor{rust}{HTML}{B34425}
+\color{ink}\raggedbottom
+\setlength{\parindent}{0pt}\setlength{\parskip}{7pt}
+\linespread{1.075}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{accent}\bfseries INVARIANT SUBSPACES}
+\fancyhead[R]{\sffamily\small JSP-000024\quad / \quad EXPOSITION}
+\fancyfoot[L]{\sffamily\small Yuqi Meng project \quad / \quad AI-assisted \quad / \quad v1.0.0}
+\fancyfoot[R]{\sffamily\small\thepage\enspace / \enspace 5}
+\newcommand{\stage}[2]{\clearpage{\color{accent}\sffamily\small\bfseries #1}\par\vspace{2pt}{\huge\bfseries #2}\par\medskip}
+\newcommand{\minor}[1]{\par\medskip{\sffamily\color{accent}\large\bfseries #1}\par}
+\newcommand{\boxx}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{12pt}\colorbox{accent!8}{\parbox{\dimexpr\linewidth-24pt\relax}{#1}}\endgroup\par}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dd}{\,\mathrm d}
+\hypersetup{pdftitle={The lines every rational test misses},pdfauthor={Yuqi Meng project with ChatGPT}}
+\begin{document}
+{\color{accent}\sffamily\small\bfseries A MATHEMATICAL EXPERIMENT \quad / \quad 01}\par
+{\fontsize{24}{28}\selectfont\bfseries The lines every rational test misses}\par\medskip
+
+Give me a nonzero arrow with rational coordinates. I will swap its two coordinates and double the new second coordinate. Using just your arrow and my arrow, you can make \emph{any} vector in the plane by scaling and adding. I can make that promise for every rational input you could ever write down.
+
+Yet there are two lines on which the promise fails completely. Start anywhere on either line and the machine can never take you off it.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=stealth]
+\foreach \x/\s/\lab in {0/1/{1},4.7/1.5/{3/2},9.4/1.41421356/{\sqrt 2}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[ink!28,->] (-.5,0)--(2.6,0);
+\draw[ink!28,->] (0,-.3)--(0,2.7);
+\fill[accent!18] (0,0)--(1,\s)--(\s,2)--cycle;
+\draw[->,rust,line width=1.3pt] (0,0)--(\s,2) node[above] {$Tx$};
+\draw[->,accent,very thick] (0,0)--(1,\s) node[right=2pt] {$x$};
+\node at (1,-.68) {$r=\lab$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\boxx{\textbf{Your first prediction.} Which slope makes the vertical target $(0,1)$ harder to reach, $3/2$ or $7/5$? What would an experimenter have to measure to notice the difference?}
+
+\minor{One machine, two columns}
+Put $T(a,b)=(b,2a)$. Apart from the vertical direction we can scale the input to $x=(1,r)$. The signed area of the parallelogram is
+\[
+ D(r)=\det\begin{pmatrix}1&r\\r&2\end{pmatrix}=2-r^2.
+\]
+The shaded triangle has half the absolute area. The sign changes as the second arrow crosses the first. At $r=\pm\sqrt 2$ we get $Tx=rx$. An entire line maps into itself. For the vertical input $(0,1)$ the output is $(1,0)$, so that case succeeds.
+
+This puzzle isolates a difficulty in the invariant subspace problem. An experiment may succeed on a dense set of starting points even when a single exceptional direction destroys the desired conclusion.
+
+\stage{02 \quad / \quad EXACT ARITHMETIC}{The price of a vertical arrow}
+Suppose a rational slope had square two. Taking its absolute value gives integers $p,q>0$ with $p^2=2q^2$. Choose such a pair with the smallest possible denominator $q$. Now $q<p<2q$, and
+\[
+ (2q-p)^2-2(p-q)^2=-(p^2-2q^2)=0.
+\]
+The new positive denominator $p-q$ is smaller. That contradiction proves the promise for rational inputs. It works in the complex plane $\C^2$ too, with complex linear combinations. Even the dense set of nonzero vectors with coordinates in $\Q+i\Q$ avoids both exceptional lines, since the only roots of $r^2=2$ are real and irrational.
+
+\minor{What the yes-or-no answer conceals}
+For $D\ne0$ the unique solution of $Ax+BTx=(u,v)$ is
+\[
+ A=\frac{2u-rv}{D},\qquad B=\frac{v-ru}{D}.
+\]
+To reach $(0,1)$ we therefore need $B=1/D$. A small error in the measured second arrow gets multiplied by $B$ if we use the intended coefficients. Costs here refer to this two-column reconstruction with $x=(1,r)$ fixed.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Slope $p/q$ & $2q^2-p^2$ & $D$ & Required $B$\\\midrule
+$1/1$ & $1$ & $1$ & $1$\\
+$3/2$ & $-1$ & $-1/4$ & $-4$\\
+$7/5$ & $1$ & $1/25$ & $25$\\
+$17/12$ & $-1$ & $-1/144$ & $-144$\\
+$41/29$ & $1$ & $1/841$ & $841$\\\bottomrule
+\end{tabular}
+\end{center}
+Start with $(p,q)=(1,1)$ and replace it by $(p+2q,p+q)$. Expansion shows the integer defect $2q^2-p^2$ changes sign. The denominator grows without bound. Thus $|B|=q^2$ exactly and the positive slopes approach $\sqrt2$. The harder of our two trials costs $25$ instead of $4$.
+
+\boxx{\textbf{Try it.} Open Lab.html. Advance the recurrence until a vertical error of one part in a million in the second arrow produces an output error larger than one. The lab uses integers to determine the sign even when the drawing cannot separate the arrows.}
+
+\stage{03 \quad / \quad THE LOGIC}{What would a dense test need?}
+Let $T$ be bounded and linear on a separable complex Hilbert space $H$ of dimension at least two. A closed subspace $M$ is invariant if $TM\subseteq M$. Is there always such an $M$ other than $\{0\}$ and $H$? In finite complex dimension an eigenvector gives an invariant line. In infinite dimension even a bounded operator can have no eigenvectors.
+
+For a nonzero $x$ form the closed linear span
+\[
+ M_x=\overline{\{p(T)x:p\in\C[z]\}}.
+\]
+It contains $x$ by the constant polynomial. Multiplying by $T$ first preserves the polynomial orbit, then preserves its closure by continuity. Conversely any closed invariant subspace containing $x$ contains $M_x$. An operator without a nontrivial closed invariant subspace is therefore exactly one for which \emph{every} nonzero vector is cyclic, meaning $M_x=H$.
+
+For example the unilateral shift $S e_j=e_{j+1}$ on $\ell^2(\N)$ has a cyclic vector $e_0$ but $M_{e_1}$ omits $e_0$. The equation $Sx=\lambda x$ forces $x=0$ by injectivity for $\lambda=0$, and by coordinate recursion otherwise.
+
+\minor{A sufficient repair, proved here}
+Suppose $D_0$ is dense in the unit sphere. Fix a unit target $y$ and tolerance $\epsilon>0$. Imagine that for every $z\in D_0$ one can find a polynomial $p_z$ with
+\[
+ \|p_z(T)z-y\|<\epsilon/2,\qquad \|p_z(T)\|\le C(y,\epsilon)<\infty.
+\]
+The same bound must work across all the tested starts. For any unit $x$, choose $z$ with $\|x-z\|<\epsilon/[2(1+C)]$. Then
+\[
+ \|p_z(T)x-y\|\le C\|x-z\|+\epsilon/2<\epsilon .
+\]
+If this holds for every target and tolerance, all nonzero starts are cyclic by scaling. This condition suffices. It may be stronger than necessary.
+
+\boxx{The identity $T^2=2I$ in our puzzle makes every polynomial a combination $AI+BT$. Its norm is at least $|B|$, by applying it to $(0,1)$. Exact reconstruction near the missing line therefore has no uniform operator bound.}
+
+\stage{04 \quad / \quad READING THE CLAIM}{How a positive margin would help}
+Claude (Anthropic) reports a counterexample on $\ell^2$. Read the proposed argument backwards. A hypothetical invariant subspace supplies unit vectors $\xi\in M$ and $\zeta\in M^\perp$. Consequently
+\[
+ \langle q(T)\xi,\zeta\rangle=0\quad\text{for every polynomial }q.
+\]
+Just one positive real part contradicts this. The authorship and verification of the proposed construction are separate from our elementary example.
+
+\minor{Fix the margin before chasing the tails}
+The manuscript builds a sequence of larger finite spaces and perturbs repeated copies of nilpotent blocks. It takes an operator norm limit of extensions. At a fixed early level $n$ the projections approximate the two chosen vectors within $1/8$. The proposed reach estimate gives an overlap margin $\mu_n>0$ for suitable block data. Later levels $N$ improve the tail error without changing that particular margin.
+
+Here is one part of the bookkeeping in Section 5. Across sign choices, each of two squared deviations has mean at most $1/64$. The fraction where the first deviation reaches $1/4$ is at most $(1/64)/(1/4)^2=1/4$. The same holds for the second. Even if the two bad sets are disjoint, at least half the choices are good for both. Choosing zero on the bad part leaves a mean overlap at least $\mu_n/2$.
+
+\minor{The demanding part}
+The manuscript's splitting step must combine many local choices into one polynomial action. It must also control the change in that action on passing to the limit operator. Its proposed final estimate, with the two construction errors combined as $e_N$, has the form
+\[
+ \mathrm{Re}\langle q_N(T)\xi,\zeta\rangle
+ \ \ge\ \mu_n/2-e_N-\delta_N,\qquad
+ e_N\le\mu_n/4,\quad\delta_N\longrightarrow0 .
+\]
+Here $\delta_N$ is the sum of the two projection errors. Once $\delta_N<\mu_n/4$, the right side is positive. The combinatorial and operator estimates that would secure these premises are the substance of the claim.
+
+\boxx{Our puzzle explains the danger. An approximation error tending to zero need not beat a reconstruction cost tending to infinity. The proof must compare the two on the same sequence.}
+
+\stage{05 \quad / \quad CHECK IT}{An error you can hear in the answer}
+\minor{A short laboratory protocol}
+Choose the target $(0,1)$ and the slope $17/12$. Compute the coefficients from the intended matrix. Now feed the same coefficients to a machine whose second column has acquired an extra vertical component $\delta$. The delivered vector is
+\[
+ A x+B\bigl(Tx+(0,\delta)\bigr)=(0,1+B\delta).
+\]
+At $\delta=10^{-6}$ the vertical reading falls to $0.999856$. At slope $41/29$ it rises to $1.000841$. The sign of the error flips even though the fault itself stays fixed.
+
+\textbf{A harder question.} Could a different polynomial with more terms fix this instability? For the intended operator $T^2=2I$ reduces every such polynomial to $AI+BT$. The operator producing the exact target is unique for $D\ne0$, so increasing the degree cannot reduce its norm. This statement concerns the intended operator. A different physical error model can give different responses.
+
+\minor{What to check in Lean}
+\texttt{Lesson.lean} proves descent on natural denominators, the real eigenline identity, the two-step identity, the reconstruction equations, the forced coefficient and the sign and size calculations. The dense-test argument and the Hilbert space discussion are on these pages. The supplied Lean file does not formalize them.
+
+\boxx{\textbf{Reading status.} MathDB describes the full counterexample as a claim. The cited authors supply their own formal development. This lesson uses neither its conclusions nor a prize verdict as an assumption in the finite experiment.}
+
+\minor{Sources and authorship}
+\small
+Claude (Anthropic), \href{https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces}{\emph{A counterexample to the invariant subspace problem on $\ell^2$}} (2026), especially Theorem 1.1, Sections 3--6 and the accompanying Lean project. The finite tests and the two-dimensional argument here serve as teaching examples.
+
+\href{https://mathdb.com/p/cc18e56b7cd1}{MathDB problem and community submissions} \enspace $\cdot$ \enspace
+\href{https://github.com/YuqiM/ISP-MissingLines/releases/tag/v1.0.0}{Fixed edition, film, lab and Lean source}
+
+Yuqi Meng initiated and directed this exposition project and publishes it under YuqiM. ChatGPT generated the mathematical exposition, examples, code, diagrams and film with synthetic narration. The checks concern this lesson only. No independent verification of the cited full proof, peer review or prize decision is implied. This entry seeks Exposition credit only.
+\end{document}
